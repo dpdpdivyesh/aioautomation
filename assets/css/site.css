@@ -171,6 +171,8 @@ details[open]>summary .i-plus{transform:rotate(45deg)}
 .empty>.icon{background:white;color:var(--blue);border-radius:50%;width:64px;height:64px;padding:16px}
 .empty p{margin-top:6px}
 .job-row summary{overflow-wrap:anywhere;padding-block:24px;font-size:1.28rem}
+.job-title{display:flex;align-items:center;flex-wrap:wrap;gap:7px 16px;min-width:0}
+.job-title small{font:750 .85rem/1.35 Manrope,Arial,sans-serif;letter-spacing:0;color:#0052a4;background:#e1edfc;padding:5px 12px;border-radius:25px;white-space:nowrap}
 .job-description{white-space:pre-wrap;overflow-wrap:anywhere;max-width:78ch;line-height:1.77}
 .job-row .btn{margin:25px 0}
 /* Contact */

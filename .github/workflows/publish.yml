@@ -16,6 +16,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v6
         with:
@@ -32,6 +33,29 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+      # While branch publishing is enabled, it can otherwise overwrite the
+      # generated careers page with the empty template for this same commit.
+      - name: Wait for any branch-based Pages deployment of this commit
+        timeout-minutes: 12
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          seen=false
+          for attempt in {1..120}; do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&event=dynamic&per_page=100" \
+              --jq '[.workflow_runs[] | select(.name == "pages build and deployment" or .path == "dynamic/pages/pages-build-deployment")] | if length == 0 then "absent" elif all(.[]; .status == "completed") then "done" else "pending" end')
+            case "$state" in
+              done) echo "Branch publishing finished."; exit 0 ;;
+              pending) seen=true ;;
+              absent) if [[ "$seen" == false && "$attempt" -ge 5 ]]; then
+                        echo "No branch deployment detected."; exit 0
+                      fi ;;
+            esac
+            sleep 5
+          done
+          echo "::error::Branch publishing is still running. Retry this workflow after it finishes."
+          exit 1
   deploy:
     needs: build
     runs-on: ubuntu-24.04

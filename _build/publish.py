@@ -84,7 +84,15 @@ def vacancies(folder):
         except Exception as exc:
             raise ValueError(f"Could not read {path.name}. Re-save as Word .docx or UTF-8 .txt.") from exc
         subject = quote("Job application – " + title, safe="")
-        items.append(f'<details class="job-row"><summary>{escape(title)}{PLUS}</summary>'
+        label = escape(title)
+        first, _, description = body.partition("\n")
+        # An optional opening count stays visible when the job is collapsed.
+        if description.strip() and re.fullmatch(r"[1-9][0-9]* openings?", first.strip(), re.I):
+            count = int(first.split()[0])
+            unit = "opening" if count == 1 else "openings"
+            label = f'<span class="job-title">{label} <small>{count} {unit}</small></span>'
+            body = description.strip()
+        items.append(f'<details class="job-row"><summary>{label}{PLUS}</summary>'
                      f'<p class="job-description">{escape(body)}</p>'
                      f'<a class="btn primary" href="mailto:info@aioautomation.in?subject={subject}">'
                      'Apply by email</a></details>')
