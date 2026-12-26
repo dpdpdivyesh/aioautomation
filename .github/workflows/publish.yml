@@ -1,0 +1,48 @@
+name: Publish AIO Automation
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: aio-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Add support for older Word documents if needed
+        if: ${{ hashFiles('job/*.[dD][oO][cC]') != '' }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y antiword
+      - name: Read job descriptions and prepare the site
+        run: python3 _build/publish.py
+      - name: Check links, metadata and assets
+        run: python3 _build/check_site.py
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: publish
+        uses: actions/deploy-pages@v4
+
