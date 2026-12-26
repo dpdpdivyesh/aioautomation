@@ -63,6 +63,15 @@ def read_job(path):
     return body
 
 
+def job_description(body):
+    """Render a plain list of duties as a list, preserving other job descriptions."""
+    lines = [line.strip() for line in body.splitlines() if line.strip()]
+    if lines and all(line.startswith(("- ", "• ")) for line in lines):
+        duties = "".join(f"<li>{escape(line[2:].strip())}</li>" for line in lines)
+        return f'<ul class="job-description">{duties}</ul>'
+    return f'<p class="job-description">{escape(body)}</p>'
+
+
 def vacancies(folder):
     if not folder.exists():
         return ""
@@ -93,7 +102,7 @@ def vacancies(folder):
             label = f'<span class="job-title">{label} <small>{count} {unit}</small></span>'
             body = description.strip()
         items.append(f'<details class="job-row"><summary>{label}{PLUS}</summary>'
-                     f'<p class="job-description">{escape(body)}</p>'
+                     f'{job_description(body)}'
                      f'<a class="btn primary" href="mailto:info@aioautomation.in?subject={subject}">'
                      'Apply by email</a></details>')
     print(f"Published openings: {len(items)}")

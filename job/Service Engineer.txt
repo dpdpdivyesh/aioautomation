@@ -1,3 +1,7 @@
 1 opening
 
-Troubleshoot PLCs, HMIs and control panels at customer sites. Perform preventive maintenance and document repairs.
+- Install new machines at customer sites and check wiring, sensors and drives.
+- Commission each machine and run production trials with the customer.
+- Troubleshoot PLC, HMI and electrical faults to restore machine operation.
+- Perform preventive maintenance and document repairs in service reports.
+- Coordinate with engineering and procurement teams to arrange spares and keep customers updated.

@@ -1,3 +1,7 @@
 2 openings
 
-Program PLCs and build HMI screens for industrial machines. Test machine sequences, check wiring and commission equipment at customer sites.
+- Review the User Requirement Specification (URS) and design the control system.
+- Select PLCs, I/O modules, drives and sensors for each machine.
+- Prepare the bill of quantities (BOQ) and confirm specifications with procurement.
+- Develop and test backend PLC logic for machine sequences, interlocks and alarms.
+- Coordinate with all teams and check each milestone from URS review to on-site integration.

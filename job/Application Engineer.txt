@@ -1,3 +1,7 @@
 1 opening
 
-Develop SCADA screens, alarms and production reports. Connect PLCs to SQL databases and test the application with operators.
+- Review the machine process with the customer and design HMI and SCADA screens.
+- Develop operator controls, recipes, alarms and production reports.
+- Connect the application to PLCs and SQL databases for data logging.
+- Integrate the application on site and run machine trials with operators.
+- Coordinate with the design, automation and service teams to resolve issues before handover.
