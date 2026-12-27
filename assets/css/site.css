@@ -50,7 +50,7 @@ a,button,summary,input,select,textarea{transition:color .2s,background-color .2s
 .brand{gap:12px;flex:none;line-height:1.28}
 .brand img{width:clamp(83px,6.45vw,100px)}
 .brand span{font:710 clamp(.68rem,.84vw,.81rem)/1.31 var(--head);text-transform:uppercase;letter-spacing:.055em;padding:2px 0 2px 12px;border-left:1px solid #c8d4df}
-.head nav{height:100%;gap:clamp(19px,2.15vw,40px)}
+.head nav{height:100%;gap:clamp(17px,1.79vw,33px)}
 .head nav a{display:flex;align-items:center;position:relative;font-weight:700;letter-spacing:-.01em;font-size:.965rem;white-space:nowrap;height:100%}
 .head nav a:hover,.head nav a[aria-current]{color:var(--blue)}
 .head nav a[aria-current]::after{position:absolute;content:"";left:0;right:0;bottom:20%;height:3px;background:var(--blue);border-radius:2px}
@@ -183,7 +183,8 @@ ul.job-description{white-space:normal;max-width:94ch;color:var(--muted);padding-
 .contact .intro{margin-bottom:0}
 .addresses{background:#f0f6fd;padding:15px 38px;border-radius:var(--radius)}
 .addresses>*{display:flex;gap:21px;align-items:center;padding:23px 0;font-size:1.16rem;font-weight:710}
-.addresses a{border-bottom:1px solid #d4e0ed}
+.addresses a:not(:last-child){border-bottom:1px solid #d4e0ed}
+.addresses .icon.address-arrow{margin-left:auto;width:19px;height:19px}
 .addresses a:hover{color:var(--deep)}
 .addresses .icon{width:25px;height:25px;color:var(--blue)}
 .addresses small{display:block;color:var(--muted);font-weight:600;font-size:.9rem}
@@ -258,7 +259,7 @@ fieldset{min-inline-size:0;margin:0;padding:0;border:0}
 #chosen-type:focus,#contact-step:focus{outline:none}
 @media(max-width:1230px){
   :root{--side:5%;--bar:81px}
-  .head nav{gap:20px}
+  .head nav{gap:clamp(13px,calc(5vw - 41px),19px)}
   .head nav a{font-size:.93rem}
   .brand{gap:9px}
   .brand span{padding-left:9px}
