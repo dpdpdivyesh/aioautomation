@@ -1,0 +1,35 @@
+/* Complete projects sit above the individual options in Solutions. */
+.project-feature{display:grid;grid-template-columns:1.15fr 1fr;align-items:stretch;overflow:hidden;background:#06233f;color:white;border-radius:var(--radius);margin-bottom:clamp(32px,3.5vw,54px)}
+.project-feature>div{padding:clamp(30px,3.5vw,55px)}
+.project-feature h2{font-size:clamp(1.65rem,2.35vw,2.48rem);line-height:1.2}
+.project-feature p{color:#e3eff9;margin-top:13px;max-width:49ch}
+.project-feature span{display:inline-flex;align-items:center;gap:12px;color:#8ad9ff;margin-top:22px;font-weight:750}
+.project-feature img{width:100%;height:100%;min-height:0;object-fit:cover;aspect-ratio:2.4;object-position:50% 44%}
+.project-feature .icon{transition:transform .2s}
+.project-feature:hover .icon{transform:translateX(4px)}
+.project-feature:hover span{color:white}
+.project-roadmap .kicker{margin-bottom:14px}
+.project-steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,2.2vw,36px);counter-reset:stage;margin-top:36px}
+.project-steps li{counter-increment:stage;border-top:1px solid #b2cbdf;padding-top:18px}
+.project-steps li:before{content:counter(stage,decimal-leading-zero);display:block;font:640 1rem/1 var(--head);color:var(--deep);margin-bottom:13px}
+.project-steps h3{font-size:clamp(1.08rem,1.26vw,1.34rem);line-height:1.35;letter-spacing:-.028em}
+.project-steps p{margin-top:12px;line-height:1.64}
+.p-turnkey .solution-copy>p{max-width:50ch}
+.p-turnkey .band p{max-width:70ch}
+@media(max-width:1160px){
+ .project-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 6%}
+}
+@media(max-width:760px){
+ .project-feature{grid-template-columns:1fr}
+ .project-feature>div{padding:24px}
+ .project-feature img{grid-row:1;aspect-ratio:2.1;height:auto}
+ .project-feature p{font-size:.98rem}
+ .project-feature span{margin-top:17px}
+}
+@media(max-width:590px){
+ .project-steps{grid-template-columns:1fr;gap:20px;margin-top:26px}
+ .project-steps li{padding-left:36px;position:relative}
+ .project-steps li:before{position:absolute;left:0;top:22px;font-size:.87rem}
+ .project-steps p{margin-top:7px}
+ .project-feature>div{padding:22px 20px}
+}

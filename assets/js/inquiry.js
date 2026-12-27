@@ -17,6 +17,9 @@
   const timeline = select('timeline','Project timing',['As soon as possible','Within 1 month','1–3 months','3–6 months','Budgeting stage']);
   const timeAndPlace = [timeline,locationField];
   const plans = {
+    turnkey:[text('machine','Machine or production line','e.g. Bottle filling line',true),
+      select('scope','Project type',['New production line','New machine','Existing line upgrade','Plant-wide integration','Help me define the scope']),
+      locationField,timeline,area('What should the system do?','Describe the process, target output and any equipment we need to integrate.')],
     plc:[machine,controller,select('io_count','Estimated I/O count',['Under 50','50–149','150–499','500 or more','Not sure yet']),locationField,
       area('What should the system control?','Describe the sequence, operator screens or drives.')],
     scada:[text('existing_system','Current PLC or HMI','Brand or model, if known'),count('machine_count','Machines to connect'),
@@ -55,6 +58,7 @@
   let topic = '', industry = '', sending = false;
   const instructions = $('#form-help').textContent;
   const tips = {
+    turnkey:'Tell us about the line you want to automate. A brief outline is enough to start.',
     hardware:'Include the part number and quantity for a quotation. You can list extra parts in the last box.',
     support:'Include the alarm code if available. For a stopped production line, call +91 98984 37843.',
     plc:'Tell us what the machine needs to do and which controls you have in mind.',
